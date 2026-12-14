@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151515">
+  <title>مافیا پلاس</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">♠</span><div><b>مافیا پلاس</b><small>شب در راه است...</small></div></div>
+    <div class="user-chip"><span class="online-dot"></span> مهمان</div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">بازی گروهی و رقابتی</div>
+        <h1>به شهر مافیا<br><em>خوش آمدید</em></h1>
+        <p>دوستت را بشناس؛ اما به همه اعتماد نکن.</p>
+        <button class="primary large" id="createRoom">ساخت اتاق ۱۲ نفره</button>
+        <div class="hero-note">نسخه نمایشی • بازی متنی</div>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-card" id="joinRoom"><span>⌕</span><b>ورود با کد اتاق</b><small>پیوستن به بازی دوستان</small></button>
+        <button class="menu-card" id="practice"><span>♟</span><b>تمرین آفلاین</b><small>آشنایی با روند بازی</small></button>
+        <button class="menu-card" id="profile"><span>◉</span><b>نمایه کاربری</b><small>آمار و دستاوردها</small></button>
+        <button class="menu-card" id="leaderboard"><span>♛</span><b>جدول برترین‌ها</b><small>بازیکنان برتر</small></button>
+      </div>
+      <div class="notice"><b>توجه:</b> این بسته یک نمونه اولیه قابل اجرا در مرورگر است. بازی آنلاین چندنفره، حساب کاربری و گفت‌وگوی صوتی به سرور و اتصال به زیرساخت ایتا نیاز دارند.</div>
+    </section>
+
+    <section id="room" class="screen">
+      <div class="section-head">
+        <button class="back" data-back>‹ بازگشت</button>
+        <div><div class="eyebrow">اتاق بازی</div><h2>اتاق مافیا</h2></div>
+        <span class="room-code" id="roomCode">------</span>
+      </div>
+      <div class="room-summary"><span>ظرفیت: ۱۲ بازیکن</span><span id="playerCount">۱ از ۱۲ نفر</span></div>
+      <div class="players-grid" id="playersGrid"></div>
+      <div class="room-actions">
+        <button class="secondary" id="copyCode">کپی کد اتاق</button>
+        <button class="primary" id="startGame">شروع بازی نمایشی</button>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-top">
+        <div><div class="eyebrow" id="phaseLabel">مرحله بازی</div><h2 id="phaseTitle">شب اول</h2></div>
+        <div class="timer" id="timer">۰۱:۰۰</div>
+      </div>
+      <div class="role-card">
+        <div class="role-symbol">♠</div>
+        <small>نقش شما</small>
+        <h2 id="roleName">در حال دریافت نقش</h2>
+        <p id="roleDescription">نقش شما فقط برای خودتان نمایش داده می‌شود.</p>
+      </div>
+      <div class="game-panel">
+        <h3>بازیکنان</h3>
+        <div id="gamePlayers" class="game-player-list"></div>
+      </div>
+      <div class="game-panel">
+        <h3>گفت‌وگوی متنی</h3>
+        <div class="chat-log" id="chatLog"><p class="system-message">به بازی خوش آمدید. از گفت‌وگو برای بررسی رفتارها استفاده کنید.</p></div>
+        <form id="chatForm"><input id="chatInput" maxlength="180" placeholder="پیام خود را بنویسید..." autocomplete="off"><button class="primary">ارسال</button></form>
+      </div>
+      <div class="game-actions">
+        <button class="secondary" id="nextPhase">رفتن به مرحله بعد</button>
+        <button class="danger" id="endGame">پایان بازی نمایشی</button>
+      </div>
+    </section>
+
+    <section id="profileScreen" class="screen">
+      <button class="back" data-back>‹ بازگشت</button>
+      <div class="profile-card"><div class="avatar">♟</div><h2>بازیکن مهمان</h2><p>سطح ۱ • تازه‌وارد شهر</p></div>
+      <div class="stats"><div><b>۰</b><span>بازی</span></div><div><b>۰</b><span>پیروزی</span></div><div><b>۰</b><span>امتیاز</span></div></div>
+      <div class="notice">آمار این نسخه نمایشی پس از اتصال به سرور و ایجاد حساب کاربری ذخیره خواهد شد.</div>
+    </section>
+
+    <section id="leaderboardScreen" class="screen">
+      <button class="back" data-back>‹ بازگشت</button>
+      <div class="eyebrow">رقابت هفتگی</div><h2>جدول برترین‌ها</h2>
+      <div class="empty-state"><span>♛</span><b>هنوز رتبه‌ای ثبت نشده است</b><small>با انجام بازی‌های واقعی، جدول رتبه‌بندی شکل می‌گیرد.</small></div>
+    </section>
+  </main>
+  <footer>مافیا پلاس <span>•</span> نسخه نمایشی اولیه</footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
